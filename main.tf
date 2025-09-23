@@ -21,7 +21,7 @@ resource "aws_subnet" "tf_sn" {
 resource "aws_internet_gateway" "tf_gw" {
   vpc_id = aws_vpc.tf_vpc.id
   tags = {
-    Name = "tf_ig"
+    Name = "tf_gateway"
   }
 }
 
@@ -56,13 +56,13 @@ resource "aws_security_group" "tf_sg" {
     cidr_blocks     = ["0.0.0.0/0"]
   }
   ingress {
-    from_port       = 443
+    from_port       = 4579
     to_port         = 443
     protocol        = "tcp"
     cidr_blocks     = ["0.0.0.0/0"]
   }
     ingress {
-    from_port       = 2222
+    from_port       = 2487
     to_port         = 2222
     protocol        = "tcp"
     cidr_blocks     = ["0.0.0.0/0"]
