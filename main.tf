@@ -7,7 +7,7 @@ variable "ssh_key_pub" {}
 resource "aws_vpc" "tf_vpc" {
   cidr_block = var.vpc_cidr
   tags = {
-    Name = "tf_vpc"
+    Name = "tf_vankam erode"
   }
 }
 
@@ -62,8 +62,8 @@ resource "aws_security_group" "tf_sg" {
     cidr_blocks     = ["0.0.0.0/0"]
   }
     ingress {
-    from_port       = 2222
-    to_port         = 2222
+    from_port       = 22
+    to_port         = 22
     protocol        = "tcp"
     cidr_blocks     = ["0.0.0.0/0"]
   }
@@ -108,6 +108,6 @@ resource "aws_instance" "tf_instance_1" {
   availability_zone = "ap-south-1a"
 
   tags = {
-    Name = "tf_instance_1"
+    Name = "tf_instance"
   }
 }
