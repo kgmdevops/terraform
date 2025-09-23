@@ -21,7 +21,7 @@ resource "aws_subnet" "tf_sn" {
 resource "aws_internet_gateway" "tf_gw" {
   vpc_id = aws_vpc.tf_vpc.id
   tags = {
-    Name = "tf_ig"
+    Name = "tf_i"
   }
 }
 
@@ -62,8 +62,8 @@ resource "aws_security_group" "tf_sg" {
     cidr_blocks     = ["0.0.0.0/0"]
   }
     ingress {
-    from_port       = 2222
-    to_port         = 2222
+    from_port       = 22
+    to_port         = 22
     protocol        = "tcp"
     cidr_blocks     = ["0.0.0.0/0"]
   }
@@ -86,10 +86,10 @@ resource "aws_key_pair" "tf_key" {
 
 data "aws_ami" "amzn2_img" {
   most_recent      = true
-  owners           = ["amazon"]
+  owners           = ["lingesh"]
 
   filter {
-    name = "name"
+    name = "lee"
     values = ["amzn2-ami-kernel-5.10-hvm-2.0.20241113.1-x86_64-gp2"]
   }
 
