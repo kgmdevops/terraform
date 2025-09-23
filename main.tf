@@ -101,7 +101,7 @@ data "aws_ami" "amzn2_img" {
 
 resource "aws_instance" "tf_instance_1" {
   ami           = data.aws_ami.amzn2_img.id
-  instance_type = "t3.micro"
+  instance_type = "t2.nano"
   key_name = "tf_key"
   subnet_id = aws_subnet.tf_sn[1].id
   security_groups = [aws_security_group.tf_sg.id]
