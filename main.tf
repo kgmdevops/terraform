@@ -15,7 +15,7 @@ resource "aws_subnet" "tf_sn" {
   count = 2
   vpc_id = aws_vpc.tf_vpc.id
   cidr_block = var.sn_cidr[count.index]
-  availability_zone = "ap-south-1b"
+  availability_zone = "us-east-1a"
 }
 
 resource "aws_internet_gateway" "tf_gw" {
