@@ -28,7 +28,7 @@ resource "aws_internet_gateway" "tf_gw" {
 resource "aws_route_table" "tf_rt" {
   vpc_id = aws_vpc.tf_vpc.id
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block = "10.0.0.0/0"
     gateway_id = aws_internet_gateway.tf_gw.id
   }
   tags = {
@@ -59,13 +59,13 @@ resource "aws_security_group" "tf_sg" {
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    cidr_blocks     = ["0.0.0.0/0"]
+    cidr_blocks     = ["10.0.0.0/0"]
   }
     ingress {
     from_port       = 2222
     to_port         = 2222
     protocol        = "tcp"
-    cidr_blocks     = ["0.0.0.0/0"]
+    cidr_blocks     = ["10.0.0.0/0"]
   }
   egress {
     from_port        = 0
@@ -101,7 +101,7 @@ data "aws_ami" "amzn2_img" {
 
 resource "aws_instance" "tf_instance_1" {
   ami           = data.aws_ami.amzn2_img.id
-  instance_type = "t3.micro"
+  instance_type = "t2.micro"
   key_name = "tf_key"
   subnet_id = aws_subnet.tf_sn[1].id
   security_groups = [aws_security_group.tf_sg.id]
